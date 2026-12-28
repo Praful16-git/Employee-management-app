@@ -48,6 +48,22 @@ pipeline {
             }
         }
 
+        stage('Backend Integration Test') {
+            steps {
+                dir('backend') {
+                    withEnv([
+                        'DB_HOST=127.0.0.1',
+                        'DB_PORT=5432',
+                        'DB_NAME=employee_test',
+                        'DB_USER=test_user',
+                        'DB_PASSWORD=test_password'
+                    ]) {
+                        sh 'npm test'
+                    }
+                }
+            }
+        }
+
         stage('Archive Artifacts') {
             steps {
                 archiveArtifacts artifacts: 'frontend/dist/**',
@@ -66,3 +82,4 @@ pipeline {
         }
     }
 }
+
